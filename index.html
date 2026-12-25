@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>budomext</title>
+    <title>Mszana Bud - remonty i budowa domów, Mszana Dolna</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="budomex.css">
+    <!-- media = ten plik dziala tylko na ekranach od 900px -->
+    <link rel="stylesheet" href="desktop.css" media="(min-width: 900px)">
 </head>
 <body>
     
@@ -87,8 +89,8 @@
         </div>
 
     <div class="hero-przyciski">
-        <a href="tel:600000000" class="button-mobile button-main">Zadzwoń 600 000 000</a>
-        <a href="" class="button-mobile button-second">Bezpłatna wycena</a>
+        <a href="tel:+48600000000" class="button-mobile button-main">Zadzwoń 600 000 000</a>
+        <a href="#kontakt" class="button-mobile button-second">Bezpłatna wycena</a>
     </div>
 
     <div class="pasek">
@@ -166,7 +168,7 @@
                 <div class="uslugi-karta-text">
                     <img src="img/uslugi-c.png" class="uslugi-karta-text-icon">
                     <p class="h3-mobile">Elewacje i docieplenia</p>
-                    <p class="caption-mobile second-text-color">Od fundamentów po dach, w stanie surowym lub pod klucz. Cena stała, zapisana w umowie.</p>
+                    <p class="caption-mobile second-text-color">Docieplenie ścian, tynk i malowanie. Cieplejszy dom i niższe rachunki za ogrzewanie.</p>
                 </div>
            
             </div>
@@ -234,7 +236,7 @@
 
     </div>
 
-    <a href="tel:+48600000000" class="button-main button-mobile white-color realizacje-przycisk">Bezpłatna wycena</a>
+    <a href="#kontakt" class="button-main button-mobile white-color realizacje-przycisk">Bezpłatna wycena</a>
 
 </section>
 
@@ -382,6 +384,9 @@
         <p class="caption-mobile second-text-color">Formularz demonstracyjny. Dane nie są wysyłane ani zapisywane.</p>
 
         <button type="submit" class="button-main button-mobile formularz-przycisk">Wyślij zapytanie</button>
+
+        <!-- hidden = ukryte, JS pokazuje ten tekst po wyslaniu formularza -->
+        <p class="formularz-sukces caption-mobile" hidden>Dziękujemy! To formularz demonstracyjny, więc nic nie zostało wysłane.</p>
 
     </form>
 
