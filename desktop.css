@@ -84,7 +84,7 @@ main {
 .hero-gora {
     height: 520px;
     /* ciemny gradient pod tekstem, zeby byl czytelny */
-    background-image: linear-gradient(to right, rgba(25, 26, 34, 0.75), rgba(25, 26, 34, 0) 70%), url(img/main.png);
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.8) 10%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.05)), url(img/main.jpg);
     background-position: center 30%;
 }
 
