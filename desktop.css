@@ -1,0 +1,282 @@
+/* ==========================================================================
+   WERSJA NA KOMPUTER
+   Ten plik wczytuje sie tylko od 900px szerokosci (patrz <link media> w index.html).
+   Nadpisuje budomex.css, wiec musi byc podlinkowany PO nim.
+   ========================================================================== */
+
+:root {
+    /* odstep z bokow: min. 40px, a na duzych ekranach tyle, zeby tresc miala 1120px
+       max() = wybiera wieksza z dwoch wartosci */
+    --bok: max(40px, calc((100% - 1120px) / 2));
+}
+
+/* ==========================================================================
+   TEKSTY
+   ========================================================================== */
+
+.h2-mobile { font-size: 48px; }
+.h3-mobile { font-size: 26px; }
+.body-mobile { font-size: 18px; }
+.caption-mobile { font-size: 16px; }
+.overline-mobile { font-size: 13px; }
+
+/* ==========================================================================
+   HEADER I MENU
+   ========================================================================== */
+
+header {
+    align-items: center;
+    padding: 20px var(--bok);
+}
+
+.menu-otworz,
+.menu-zamknij { display: none; }
+
+/* wysuwane menu z telefonu zamienia sie w zwykly rzad linkow na srodku naglowka */
+.menu {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: auto;
+    height: 92px;                  /* tyle co naglowek */
+    padding: 0;
+    justify-content: center;
+    background: none;
+    visibility: visible;
+    transform: translateX(-50%);   /* cofa o polowe wlasnej szerokosci = idealny srodek */
+}
+
+.menu-linki {
+    flex-direction: row;
+    gap: 28px;
+}
+
+.menu-link {
+    padding: 8px 0;
+    font-size: 20px;
+    font-weight: 500;
+    white-space: nowrap;           /* link nie lamie sie na dwie linie */
+    border-bottom: 2px solid transparent;
+    opacity: 1;
+    transform: none;
+    transition: border-color 0.2s;
+}
+
+.menu-link:last-child { border-bottom: 2px solid transparent; }
+
+.menu-link:hover,
+.menu-link:last-child:hover { border-color: var(--color-main-color); }
+
+/* ==========================================================================
+   HERO
+   Zdjecie i przyciski leza w tym samym polu siatki, wiec przyciski sa na zdjeciu
+   ========================================================================== */
+
+main {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 0;
+}
+
+.hero-gora,
+.hero-przyciski { grid-area: 1 / 1; }   /* wiersz 1, kolumna 1 */
+
+.hero-gora {
+    height: 520px;
+    /* ciemny gradient pod tekstem, zeby byl czytelny */
+    background-image: linear-gradient(to right, rgba(25, 26, 34, 0.75), rgba(25, 26, 34, 0) 70%), url(img/main.png);
+    background-position: center 30%;
+}
+
+.hero-tekst {
+    width: auto;
+    gap: 16px;
+    justify-content: flex-end;
+    padding: 0 var(--bok) 152px;
+}
+
+.hero-tekst .h2-mobile { font-size: 68px; line-height: 100%; }
+.hero-tekst .caption-mobile { font-size: 18px; }
+
+.hero-przyciski {
+    align-self: end;               /* przyklej do dolu zdjecia */
+    flex-direction: row;
+    gap: 16px;
+    padding: 0 var(--bok) 72px;
+}
+
+.hero-przyciski a {
+    padding: 12px 32px;
+    font-size: 20px;
+    border: 2px solid var(--color-main-color);   /* ta sama grubosc ramki = rowne przyciski */
+}
+
+.hero-przyciski .button-second {
+    color: var(--color-bright-background);
+    border-color: var(--color-bright-background);
+}
+
+.hero-przyciski .button-second:hover { background-color: rgba(255, 255, 255, 0.15); }
+
+.pasek { padding: 28px var(--bok); }
+.pasek .button-mobile { font-size: 32px; }
+
+/* ==========================================================================
+   USLUGI
+   ========================================================================== */
+
+.uslugi,
+.realizacje,
+.opinie { padding: 80px var(--bok) 40px; gap: 40px; }
+
+.uslugi-kreski { display: none; }   /* nie ma karuzeli, wiec kreski sa zbedne */
+
+.uslugi-karuzela {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);   /* 4 rowne kolumny */
+    gap: 24px;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+}
+
+.uslugi-karta { width: auto; aspect-ratio: auto; }
+
+.uslugi-karta-text {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 16px 24px;
+}
+
+.uslugi-karta-zdj img {
+    display: block;
+    height: 220px;
+    object-fit: cover;             /* przytnij zdjecie zamiast je rozciagac */
+}
+
+/* ==========================================================================
+   REALIZACJE
+   ========================================================================== */
+
+.realizacje { padding-bottom: 80px; }
+.realizacje-siatka { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.realizacje-opis { padding: 16px; }
+.realizacje-karta img { transition: transform 0.4s; }
+.realizacje-karta:hover img { transform: scale(1.04); }
+
+.realizacje-przycisk {
+    align-self: flex-start;        /* przycisk tak szeroki jak tekst, nie na cala strone */
+    padding: 12px 32px;
+    font-size: 20px;
+}
+
+/* ==========================================================================
+   JAK DZIALAMY
+   ========================================================================== */
+
+.jak { padding: 80px var(--bok); }
+
+.jak-kroki {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.jak-krok {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 0 32px;
+}
+
+.jak-krok:first-child { padding-left: 0; }
+
+/* na telefonie kreska jest nad krokiem, tutaj z lewej strony */
+.jak-krok + .jak-krok {
+    border-top: none;
+    border-left: 2px solid var(--color-opacity-bright-background);
+}
+
+/* ==========================================================================
+   OPINIE
+   ========================================================================== */
+
+.opinie { padding-bottom: 80px; }
+
+.opinie-karuzela {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+}
+
+.opinie-karta { width: auto; aspect-ratio: auto; gap: 16px; padding: 32px; }
+.opinie-gwiazdki { height: auto; }
+
+/* ==========================================================================
+   KONTAKT: dane po lewej, formularz po prawej
+   ========================================================================== */
+
+.kontakt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;   /* ostatni wiersz zabiera reszte wysokosci */
+    column-gap: 80px;
+    row-gap: 32px;
+    padding: 80px var(--bok);
+}
+
+.kontakt-przycisk { justify-self: start; padding: 12px 32px; font-size: 20px; }
+
+.kontakt-lista,
+.stopka-lista { list-style: none; padding-left: 0; }
+
+.formularz {
+    grid-column: 2;
+    grid-row: 1 / 4;               /* od pierwszego do ostatniego wiersza */
+    padding: 32px;
+    gap: 24px;
+}
+
+/* ==========================================================================
+   STOPKA
+   ========================================================================== */
+
+.stopka {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    column-gap: 64px;
+    row-gap: 24px;
+    padding: 64px var(--bok) 32px;
+}
+
+.stopka-logo { grid-row: 1 / 3; }
+
+.stopka-lista {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 32px;
+}
+
+.stopka-facebook { grid-column: 3; grid-row: 1 / 3; align-self: start; }
+
+.stopka-dol {
+    grid-column: 1 / -1;           /* od pierwszej do ostatniej kolumny */
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.stopka-dol p { font-size: 14px; }
+
+/* ==========================================================================
+   MALE LAPTOPY I TABLETY (900-1099px): uslugi 2x2, mniejsze odstepy w menu
+   ========================================================================== */
+
+@media (max-width: 1099px) {
+    .uslugi-karuzela { grid-template-columns: 1fr 1fr; }
+    .menu-linki { gap: 18px; }
+    .stopka-lista { grid-template-columns: 1fr; }
+    .stopka { column-gap: 32px; }
+}
